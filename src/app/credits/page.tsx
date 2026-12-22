@@ -12,13 +12,13 @@ export default function CreditsPage() {
   return (
     <>
       <Header />
-      <main id="main" className="on-paper grain min-h-svh bg-paper pb-24 pt-[calc(var(--header)+4rem)]">
+      <main id="main" className="on-paper min-h-svh bg-[linear-gradient(180deg,var(--color-sky),var(--color-paper)_30rem)] pb-24 pt-[calc(var(--header)+4rem)]">
         <div className="wrap max-w-6xl">
-          <h1 className="display text-[clamp(2.8rem,6vw,5.5rem)]">Photo and map credits</h1>
+          <h1 className="display text-[clamp(2.5rem,4.6vw,4.6rem)]">Photo and map credits</h1>
           <p className="mt-6 max-w-[44rem] text-lg">
             These photographs were taken by independent photographers and shared under open licences. The people in them
-            are not BasaPhambili artisans, staff or customers, and do not endorse the company. We cropped the images and
-            adjusted their size and colour. Images under a share-alike licence remain available under that same licence.
+            are not BasaPhambili artisans, staff or customers, and do not endorse the company. We cropped the images,
+            adjusted their size and colour, and cut the metalworker in the main banner out of the workshop background. Images under a share-alike licence remain available under that same licence.
           </p>
           <ul className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {photoList.map((photo) => (
@@ -28,7 +28,7 @@ export default function CreditsPage() {
                   alt={photo.alt}
                   placeholder="blur"
                   sizes="(min-width: 1024px) 360px, 50vw"
-                  className="aspect-[3/2] w-full object-cover"
+                  className="aspect-[3/2] w-full rounded-3xl border-2 border-white bg-sky object-cover shadow-soft"
                 />
                 <p className="mt-3 leading-snug">
                   <a href={photo.credit.page} className={link}>
