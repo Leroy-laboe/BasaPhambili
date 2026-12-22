@@ -29,56 +29,40 @@ export const socials: { label: string; href: string | null }[] = [
   { label: "WhatsApp", href: null },
 ];
 
+/** `id` is the section the link goes to. */
 export const nav = [
-  { label: "Story", id: "story" },
-  { label: "Verification", id: "verification" },
+  { label: "Home", id: "top" },
+  { label: "How it works", id: "how-it-works" },
   { label: "Impact", id: "impact" },
   { label: "Investment", id: "investment" },
+  { label: "About", id: "about" },
 ] as const;
 
 export const gaps = [
-  {
-    title: "No formal recognition",
-    body: "Years of practice count for little on paper when there is no certificate to show for them.",
-  },
+  { title: "No formal recognition", body: "Many skilled people can do the work, but don’t have certificates to prove it." },
   {
     title: "Work that stays out of reach",
-    body: "Employers ask for qualifications first, so capable people are turned away before they can show what they do.",
+    body: "Without a way to verify their skills, artisans miss out on good opportunities.",
   },
-  {
-    title: "Customers left guessing",
-    body: "People who need a welder or a plumber have no easy way to check who can really do the job.",
-  },
+  { title: "Customers left guessing", body: "It’s hard to know who is skilled, reliable and trustworthy." },
   {
     title: "Few routes to a qualification",
-    body: "Skills learned informally seldom lead to formal training, however good the work is.",
+    body: "Formal training can be costly, time consuming and not always accessible.",
   },
 ];
 
 export const stages = [
-  {
-    number: "01",
-    title: "Show it",
-    body: "Artisans submit video demonstrations of their practical abilities.",
-  },
-  {
-    number: "02",
-    title: "Assess it",
-    body: "BasaPhambili reviews the evidence and conducts practical assessments.",
-  },
-  {
-    number: "03",
-    title: "Verify it",
-    body: "Approved artisans receive a verified profile, a unique ID and a QR-coded card.",
-  },
+  { number: "01", title: "Show it", body: "Artisans share real work or a short demonstration of their skills." },
+  { number: "02", title: "Assess it", body: "Our team reviews the work using practical criteria." },
+  { number: "03", title: "Verify it", body: "Approved artisans receive a verified profile and a unique ID." },
 ];
 
 export const journey = [
-  { title: "Join", body: "Create an account and an artisan profile." },
-  { title: "Demonstrate", body: "Submit evidence of your practical skills." },
-  { title: "Get assessed", body: "The verification team evaluates your evidence." },
-  { title: "Receive your ID", body: "Approved artisans get a QR-coded ID to carry." },
-  { title: "Get opportunities", body: "Customers and employers can find and contact you." },
+  { title: "Join", body: "Create your artisan profile." },
+  { title: "Demonstrate", body: "Submit a short video of your work." },
+  { title: "Get assessed", body: "Our team reviews and verifies your skills." },
+  { title: "Receive your ID", body: "Get a verified ID with a unique QR code." },
+  { title: "Get opportunities", body: "Be discovered by customers and employers." },
 ];
 
 /** Confirmed by BasaPhambili. */
@@ -106,7 +90,7 @@ export const communities = [
 ] as const;
 
 export const investment = {
-  amount: "US$1,000,000",
+  amountUsd: 1_000_000,
   /**
    * `allocation` is a percentage of the raise. Leave null until the budget is
    * approved: the site then shows "Allocation to be confirmed" for that line.

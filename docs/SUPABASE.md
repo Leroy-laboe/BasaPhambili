@@ -25,7 +25,7 @@ The form has a hidden trap field for simple bots, but no rate limit. Turn on Ver
 
 ## 2. Real verification lookups
 
-`/verify/[id]` currently recognises one record, the demo `BPA-DEMO-0041`. Every other ID gets "We can't confirm this ID".
+`/verify/[id]` currently recognises one record, the demo `BPA-000421`. Every other ID gets "We can't confirm this ID".
 
 When you have an artisan register, replace the body of `lookupArtisan` in `src/lib/verification.ts`. The page needs no other change. Points to settle first:
 

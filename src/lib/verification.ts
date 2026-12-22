@@ -3,6 +3,8 @@ export type ArtisanRecord = {
   name: string;
   trade: string;
   location: string;
+  /** The day the skill was verified, as printed on the card. */
+  verifiedOn: string;
   /** True for sample data. The interface must always label it as a demo. */
   isDemo: boolean;
 };
@@ -13,10 +15,11 @@ export type LookupResult =
 
 /** Sample data only. This is not a real person. */
 export const demoArtisan: ArtisanRecord = {
-  id: "BPA-DEMO-0041",
-  name: "T. Moyo",
-  trade: "Welding & Fabrication",
+  id: "BPA-000421",
+  name: "Tawanda Moyo",
+  trade: "Welder & Fabricator",
   location: "Harare, Zimbabwe",
+  verifiedOn: "18 Nov 2026",
   isDemo: true,
 };
 

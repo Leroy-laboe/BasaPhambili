@@ -1,6 +1,6 @@
 import type { StaticImageData } from "next/image";
 import idPortrait from "@/assets/photos/id-portrait.jpg";
-import hero from "@/assets/photos/hero.jpg";
+import hero from "@/assets/photos/hero.webp";
 import carpenter from "@/assets/photos/carpenter.jpg";
 import welder from "@/assets/photos/welder.jpg";
 import show from "@/assets/photos/show.jpg";
@@ -16,7 +16,6 @@ import rural from "@/assets/photos/rural.jpg";
 import plumber from "@/assets/photos/plumber.jpg";
 import women from "@/assets/photos/women.jpg";
 import disability from "@/assets/photos/disability.jpg";
-import sunset from "@/assets/photos/sunset.jpg";
 
 export type Photo = {
   src: StaticImageData;
@@ -34,9 +33,10 @@ export type Photo = {
 };
 
 const documentary = {
+  /** Cut out from its workshop background, so it can sit on the hero's sky. */
   hero: {
     src: hero,
-    alt: "A metalworker in dark overalls grinds a steel chair frame in a workshop, sparks flying around him",
+    alt: "A metalworker in green overalls leans over a steel frame with an angle grinder, sending out sparks",
     credit: {
       title: "Welding 1",
       author: "Kehvkevv",
@@ -231,19 +231,6 @@ const documentary = {
       licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
       page: "https://commons.wikimedia.org/wiki/File:A_Tricycle_for_the_disabled.jpg",
       place: "Uganda",
-    },
-  },
-  sunset: {
-    src: sunset,
-    alt: "Builders work high on a steel roof frame in Harare as a crane lowers a truss, toned in navy and gold",
-    position: "60% 60%",
-    credit: {
-      title: "Construction in harare 01",
-      author: "Dariusmutamba",
-      licence: "CC BY-SA 4.0",
-      licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
-      page: "https://commons.wikimedia.org/wiki/File:Construction_in_harare_01.jpg",
-      place: "Zimbabwe",
     },
   },
 } satisfies Record<string, Photo>;
