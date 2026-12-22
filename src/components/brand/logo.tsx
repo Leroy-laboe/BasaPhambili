@@ -1,35 +1,45 @@
+import Image from "next/image";
+import mark from "@/assets/brand/mark.svg";
+import markOnDark from "@/assets/brand/mark-on-dark.svg";
+import wordmark from "@/assets/brand/wordmark.svg";
+import wordmarkOnDark from "@/assets/brand/wordmark-on-dark.svg";
+import fullOnDark from "@/assets/brand/logo-on-dark.svg";
 import { cn } from "@/lib/cn";
+import { site } from "@/lib/content";
 
-/** The BasaPhambili "B", redrawn as a vector from the brand reference. */
-export function LogoMark({ className }: { className?: string }) {
+/** "dark" is the navy logo for light backgrounds; "light" has a white gear, for navy ones. */
+type Props = { className?: string; tone?: "light" | "dark" };
+
+/** The artisan in the gear. Decorative, so put the name beside it. */
+export function LogoMark({ className, tone = "light" }: Props) {
   return (
-    <svg viewBox="62 48 252 222" className={className} aria-hidden="true" focusable="false">
-      <g fill="none" stroke="#D5A32B" strokeWidth="29">
-        <path d="M116 70H246C303 70 303 153 246 153" />
-        <path d="M222 153H246C306 153 306 248 246 248H92" />
-      </g>
-      <path
-        fill="#D5A32B"
-        d="M127 98H166L131 184C152 162 172 139 200 138.500H250V167.500H214C168 168 150 216 70 262.500Z"
-      />
-      {/* Slanted terminals, cut to the same angle as the slash. */}
-    </svg>
+    <Image src={tone === "light" ? markOnDark : mark} alt="" loading="eager" draggable={false} className={className} />
   );
 }
 
-export function Logo({ className, tone = "light" }: { className?: string; tone?: "light" | "dark" }) {
+export function Wordmark({ className, tone = "light" }: Props) {
   return (
-    <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <LogoMark className="h-[1.55em] w-auto" />
-      <span
-        className={cn(
-          "font-extrabold leading-none tracking-[-0.025em]",
-          tone === "light" ? "text-white" : "text-ink",
-        )}
-      >
-        BasaPhambili
-        <sup className="ml-0.5 align-super text-[0.42em] font-medium tracking-normal">TM</sup>
-      </span>
+    <Image
+      src={tone === "light" ? wordmarkOnDark : wordmark}
+      alt={site.name}
+      loading="eager"
+      draggable={false}
+      className={className}
+    />
+  );
+}
+
+/** Emblem and name side by side, for tight spaces. Sized by font size. */
+export function Logo({ className, tone = "light" }: Props) {
+  return (
+    <span className={cn("inline-flex items-center gap-[0.35em]", className)}>
+      <LogoMark tone={tone} className="h-[2em] w-auto max-w-none" />
+      <Wordmark tone={tone} className="h-[0.85em] w-auto max-w-none" />
     </span>
   );
+}
+
+/** The complete logo with its tagline, for navy backgrounds. */
+export function FullLogo({ className }: { className?: string }) {
+  return <Image src={fullOnDark} alt={`${site.name}. ${site.tagline}`} className={className} />;
 }
