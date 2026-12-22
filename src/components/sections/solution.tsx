@@ -1,85 +1,81 @@
 import Image from "next/image";
+import { ChevronRight } from "lucide-react";
 import { BrushStroke } from "@/components/brand/brush-stroke";
+import { Ribbon } from "@/components/brand/ribbon";
 import { PhotoSettle, Reveal } from "@/components/ui/motion";
-import { cn } from "@/lib/cn";
 import { stages } from "@/lib/content";
 import { photos } from "@/lib/photos";
 
 const stagePhotos = [photos.show, photos.assess, photos.verify];
 
-/** Viewfinder marks: stage one is about filming the work. */
-function Viewfinder() {
-  return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-x-[16%] top-[9%] h-[46%] text-white/90">
-      {["left-0 top-0 border-l-2 border-t-2", "right-0 top-0 border-r-2 border-t-2", "bottom-0 left-0 border-b-2 border-l-2", "bottom-0 right-0 border-b-2 border-r-2"].map(
-        (corner) => (
-          <span key={corner} className={cn("absolute size-9", corner)} />
-        ),
-      )}
-      <p className="absolute left-4 top-3 flex items-center gap-2 text-sm font-bold tracking-wide">
-        <span className="size-2.5 animate-pulse rounded-full bg-[#e5372b]" /> REC
-      </p>
-    </div>
-  );
-}
-
 export function Solution() {
   return (
-    <section id="solution" data-nav="story" className="grain bg-navy pt-44 text-white lg:pt-64">
-      <div className="wrap grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:items-end">
+    <section
+      id="solution"
+      data-nav="how-it-works"
+      className="dusk relative isolate -mt-(--fold) -scroll-mt-(--fold) overflow-hidden pb-[calc(var(--fold)+3rem)] pt-[calc(var(--fold)+3rem)] lg:pb-[calc(var(--fold)+2.5rem)]"
+    >
+      <Ribbon tone="dusk" className="-right-[70%] top-10 w-[230%] opacity-55 lg:-right-[9%] lg:top-[4%] lg:w-[73%] lg:opacity-100" />
+
+      <div className="wrap grid gap-6 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-[7vw]">
         <Reveal>
           <p className="eyebrow">Our solution</p>
-          <h2 className="display-caps mt-6 text-[clamp(3rem,7.6vw,8.5rem)]">
+          <h2 className="display-caps mt-4 text-[clamp(2.7rem,4.9vw,6rem)]">
             Make the
             <br />
             work the
             <br />
             evidence.
           </h2>
-          <BrushStroke className="mt-3 w-[min(24rem,70%)]" />
+          <BrushStroke className="mt-2 w-[min(23rem,78%)]" />
         </Reveal>
         <Reveal delay={0.12}>
-          <blockquote className="max-w-[31rem] text-[clamp(1.35rem,1.9vw,1.9rem)] font-semibold leading-[1.28] tracking-[-0.015em]">
-            <p>
-              “Don’t just tell us what you can do. Show us. Let us verify it.{" "}
-              <span className="text-gold">Carry the proof wherever you go.”</span>
-            </p>
-          </blockquote>
+          <p className="max-w-[27rem] text-xl font-medium leading-relaxed lg:text-[clamp(1.15rem,1.5vw,1.6rem)]">
+            Our practical, skills-based model allows real work to be seen, assessed and verified. Let people’s work
+            speak for their skills.
+          </p>
         </Reveal>
       </div>
 
-      <ol className="mt-16 flex flex-col gap-3 pb-20 lg:mt-24 lg:h-[clamp(32rem,46vw,46rem)] lg:flex-row lg:gap-0 lg:pb-0">
+      <ol className="wrap mt-12 grid gap-5 lg:mt-14 lg:grid-cols-3 lg:gap-6">
         {stages.map((stage, i) => (
-          <li
-            key={stage.number}
-            className={cn(
-              "group relative h-[29rem] overflow-hidden transition-[flex-grow] duration-700 ease-forward lg:h-auto lg:min-w-0 lg:flex-1 lg:hover:flex-[1.45]",
-              i === 0 && "slant-start",
-              i === 1 && "slant lg:-ml-[calc(clamp(1.5rem,5vw,5rem)-0.75rem)]",
-              i === 2 && "slant-end lg:-ml-[calc(clamp(1.5rem,5vw,5rem)-0.75rem)]",
-            )}
-          >
-            <PhotoSettle className="absolute inset-0">
-              <Image
-                src={stagePhotos[i].src}
-                alt={stagePhotos[i].alt}
-                fill
-                placeholder="blur"
-                sizes="(min-width: 1024px) 70vw, 120vw"
-                className="object-cover"
-                style={{ objectPosition: stagePhotos[i].position }}
-              />
-            </PhotoSettle>
-            {i === 0 && <Viewfinder />}
-            <div className="absolute inset-x-0 bottom-0 bg-[linear-gradient(0deg,#071426_35%,rgb(7_20_38/0.86)_65%,transparent)] pb-9 pl-(--gutter) pr-20 pt-24 lg:pb-12 lg:pl-[clamp(2rem,4.4vw,4.5rem)] lg:pr-[7vw]">
-              <div className="flex items-baseline gap-4">
-                <span className="text-[clamp(1.9rem,2.6vw,2.7rem)] font-extrabold italic leading-none text-gold">
-                  {stage.number}
-                </span>
-                <h3 className="display-caps whitespace-nowrap text-[clamp(1.9rem,2.8vw,3rem)]">{stage.title}</h3>
+          <li key={stage.number} className="group relative">
+            <Reveal
+              delay={i * 0.12}
+              className="relative h-full overflow-hidden rounded-3xl border border-white/25 bg-[#032452] shadow-[0_30px_50px_-30px_rgb(0_10_30/0.9),inset_0_1px_0_rgb(160_205_255/0.6)]"
+            >
+              <div className="relative h-60 overflow-hidden lg:h-[clamp(13rem,17vw,20rem)]">
+                <PhotoSettle className="absolute inset-0">
+                  <Image
+                    src={stagePhotos[i].src}
+                    alt={stagePhotos[i].alt}
+                    fill
+                    placeholder="blur"
+                    sizes="(min-width: 1024px) 34vw, 100vw"
+                    className="object-cover transition-transform duration-700 ease-forward group-hover:scale-105"
+                    style={{ objectPosition: stagePhotos[i].position }}
+                  />
+                </PhotoSettle>
+                <div className="absolute inset-0 bg-[linear-gradient(0deg,#032452_4%,rgb(3_36_82/0.7)_26%,transparent_60%)]" />
               </div>
-              <p className="mt-3 max-w-[23rem] text-lg leading-snug lg:min-h-[4.1em]">{stage.body}</p>
-            </div>
+              <div className="relative -mt-9 px-6 pb-8 lg:px-8">
+                <div className="flex items-center gap-4">
+                  <span className="grid size-14 shrink-0 place-items-center rounded-full bg-[linear-gradient(180deg,#ffd24d,#fdb714)] text-lg font-black tabular-nums text-ink shadow-[inset_0_1.5px_0_rgb(255_255_255/0.6),0_10px_20px_-8px_rgb(0_10_30/0.8)]">
+                    {stage.number}
+                  </span>
+                  <h3 className="display-caps text-[1.7rem]">{stage.title}</h3>
+                </div>
+                <p className="mt-3 max-w-[21rem] text-lg leading-snug lg:pl-[4.5rem]">{stage.body}</p>
+              </div>
+            </Reveal>
+            {i < stages.length - 1 && (
+              <span
+                aria-hidden="true"
+                className="absolute left-1/2 top-full z-10 mt-2.5 grid size-13 -translate-x-1/2 -translate-y-1/2 rotate-90 place-items-center rounded-full border border-sky-deep/70 bg-[linear-gradient(180deg,#15509a,#052a60)] shadow-[0_0_24px_rgb(80_160_240/0.5)] lg:left-full lg:top-[62%] lg:ml-3 lg:mt-0 lg:rotate-0"
+              >
+                <ChevronRight size={26} strokeWidth={2.6} />
+              </span>
+            )}
           </li>
         ))}
       </ol>

@@ -1,118 +1,131 @@
 import Image from "next/image";
+import { FileBadge, Layers, UsersRound, Waypoints } from "lucide-react";
 import { PhotoSettle, Reveal } from "@/components/ui/motion";
+import { cn } from "@/lib/cn";
 import { gaps } from "@/lib/content";
-import { photos } from "@/lib/photos";
+import { photos, type Photo } from "@/lib/photos";
+
+const icons = [FileBadge, Waypoints, UsersRound, Layers];
+
+function LeaningPhoto({ photo, sizes, className }: { photo: Photo; sizes: string; className?: string }) {
+  return (
+    <div className={cn("lean absolute border-2 border-white bg-white shadow-lift", className)}>
+      <div>
+        <PhotoSettle className="absolute inset-0">
+          <Image
+            src={photo.src}
+            alt={photo.alt}
+            fill
+            placeholder="blur"
+            sizes={sizes}
+            className="object-cover"
+            style={{ objectPosition: photo.position }}
+          />
+        </PhotoSettle>
+      </div>
+    </div>
+  );
+}
 
 function Tape() {
   return (
-    <div className="relative -rotate-6 px-7 py-4 font-marker text-[clamp(1.5rem,3vw,2.9rem)] uppercase leading-[0.95] text-ink">
-      <svg
-        viewBox="0 0 300 120"
-        preserveAspectRatio="none"
-        className="absolute inset-0 -z-10 h-full w-full drop-shadow-[0_8px_10px_rgb(7_20_38/0.35)]"
+    <div className="relative w-max -rotate-6 text-[clamp(1.35rem,2.5vw,2.9rem)] font-black uppercase leading-[1.02] tracking-[-0.02em]">
+      {/* The folded end of the tape, behind the label. */}
+      <span
         aria-hidden="true"
-      >
-        <path
-          fill="#D5A32B"
-          d="M5 6L60 3l70 3 80-4 84 3-4 13 5 14-6 13 4 16-5 14 5 15-4 17-78 4-72-3-66 4-70-3 5-15-6-14 5-17-5-13 6-16-5-15Z"
-        />
-      </svg>
-      <span className="block whitespace-nowrap">
-        Skill{" "}
-        <svg viewBox="0 0 34 34" className="inline-block h-[0.8em] align-[-0.06em]" aria-hidden="true">
-          <path d="M3 13l27-2M4 23l26-2M24 2L10 32" fill="none" stroke="currentColor" strokeWidth="4.6" strokeLinecap="round" />
-        </svg>
-        <span className="sr-only">is not the same as a</span>
-      </span>
-      <span className="block">certificate</span>
+        className="absolute -left-2 -top-2 h-3/4 w-2/3 rounded-xl bg-[linear-gradient(90deg,#c98400,#f3a90a)]"
+      />
+      <p className="relative rounded-xl bg-[linear-gradient(180deg,#ffd034,#fdb714)] px-[0.7em] py-[0.5em] shadow-[0_18px_30px_-12px_rgb(7_31_69/0.55)]">
+        <span className="block whitespace-nowrap">
+          Skill{" "}
+          <svg viewBox="0 0 34 34" className="inline-block h-[0.68em] align-[-0.02em]" aria-hidden="true">
+            <path
+              d="M3 12h28M3 23h28M23 3L11 32"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="5"
+              strokeLinecap="round"
+            />
+          </svg>
+          <span className="sr-only">is not the same as a</span>
+        </span>
+        <span className="block">certificate</span>
+      </p>
     </div>
   );
 }
 
 export function Opportunity() {
   return (
-    <section id="story" data-nav="story" className="on-paper grain z-10 bg-paper pt-20 lg:pt-28">
-      <div className="lg:grid lg:grid-cols-[minmax(0,41fr)_minmax(0,59fr)]">
+    <section
+      id="about"
+      data-nav="about"
+      className="on-paper relative z-10 overflow-hidden rounded-br-(--fold) bg-[linear-gradient(180deg,var(--color-paper),#fff8f1_55%,var(--color-paper-deep))] pt-10 lg:pt-14"
+    >
+      <div className="lg:grid lg:grid-cols-[minmax(0,37fr)_minmax(0,63fr)] lg:items-center">
         <div className="px-(--edge) lg:pr-0">
           <Reveal>
-            <p className="eyebrow">The opportunity</p>
-            <h2 className="display mt-6 text-[clamp(2.6rem,4.7vw,5.6rem)] lg:-mr-4">
+            <p className="eyebrow">The problem</p>
+            <h2 className="display mt-4 text-[clamp(2.3rem,3.9vw,4.7rem)]">
               A country full of skill. A system that can’t always see it.
             </h2>
           </Reveal>
-          <Reveal delay={0.1} className="mt-8 max-w-[27rem] space-y-4 text-lg lg:pb-10">
-            <p>
-              Across Zimbabwe, thousands of young people can weld, plumb, build and repair. Without formal credentials,
-              their abilities are often overlooked.
+          <Reveal delay={0.1}>
+            <p className="mt-6 max-w-[27rem] text-lg">
+              Across Zimbabwe, thousands of young people have practical skills, but lack formal recognition. At the same
+              time, customers and employers struggle to find trusted and competent artisans for their work.
             </p>
-            <p>At the same time, customers struggle to find artisans they can trust.</p>
           </Reveal>
         </div>
 
-        <div className="relative mt-12 h-[clamp(21rem,46vw,46rem)] lg:mt-6">
-          <div className="absolute inset-y-0 left-[3%] w-[59%] overflow-hidden [clip-path:polygon(17%_0,100%_0,83%_100%,0_100%)] lg:left-0">
-            <PhotoSettle className="absolute inset-0">
-              <Image
-                src={photos.carpenter.src}
-                alt={photos.carpenter.alt}
-                fill
-                placeholder="blur"
-                sizes="(min-width: 1024px) 60vw, 90vw"
-                className="object-cover"
-              />
-            </PhotoSettle>
-          </div>
-          <div className="absolute inset-y-0 right-0 w-[48%] overflow-hidden [clip-path:polygon(21%_0,100%_0,100%_100%,0_100%)]">
-            <PhotoSettle className="absolute inset-0">
-              <Image
-                src={photos.plumber.src}
-                alt={photos.plumber.alt}
-                fill
-                placeholder="blur"
-                sizes="(min-width: 1024px) 70vw, 90vw"
-                className="object-cover"
-                style={{ objectPosition: photos.plumber.position }}
-              />
-            </PhotoSettle>
-          </div>
-          <div className="absolute bottom-[9%] left-[34%] isolate">
+        <div className="relative mx-(--gutter) mt-10 h-[clamp(15rem,29vw,34rem)] lg:mx-0 lg:mt-0 lg:mr-(--edge) lg:ml-[7%]">
+          <LeaningPhoto
+            photo={photos.carpenter}
+            sizes="(min-width: 1024px) 45vw, 75vw"
+            className="inset-y-0 left-[4%] w-[53%] rounded-[clamp(1.1rem,2vw,2.2rem)]"
+          />
+          <LeaningPhoto
+            photo={photos.plumber}
+            sizes="(min-width: 1024px) 50vw, 85vw"
+            className="inset-y-0 left-[59%] w-[37%] rounded-[clamp(1.1rem,2vw,2.2rem)]"
+          />
+          <Reveal className="absolute -bottom-6 left-[31%] lg:-bottom-5" delay={0.25}>
             <Tape />
-          </div>
+          </Reveal>
         </div>
       </div>
 
-      <div className="mt-14 lg:mt-0 lg:grid lg:grid-cols-[minmax(0,41fr)_minmax(0,59fr)]">
-        <div className="relative z-10 order-2 px-(--edge) lg:pb-28 lg:pl-20 lg:pt-20">
+      <div className="mt-16 lg:mt-12 lg:grid lg:grid-cols-[minmax(0,42fr)_minmax(0,58fr)]">
+        <div className="order-2 px-(--edge) pb-14 lg:pb-16 lg:pl-10 lg:pt-6">
           <h3 className="sr-only">What that costs people</h3>
-          <ul>
-            {gaps.map((gap, i) => (
-              <li key={gap.title}>
-                <Reveal
-                  delay={i * 0.06}
-                  className="grid gap-x-10 gap-y-1 border-t border-ink/25 py-6 xl:grid-cols-[1.05fr_1fr] xl:items-baseline"
-                >
-                  <h4 className="text-[clamp(1.45rem,2.1vw,2.1rem)] font-extrabold leading-tight tracking-[-0.03em]">
-                    {gap.title}
-                  </h4>
-                  <p>{gap.body}</p>
-                </Reveal>
-              </li>
-            ))}
+          <ul className="grid gap-3">
+            {gaps.map((gap, i) => {
+              const Icon = icons[i];
+              return (
+                <li key={gap.title}>
+                  <Reveal
+                    delay={i * 0.07}
+                    className="glass grid grid-cols-[auto_1fr] items-center gap-x-5 rounded-3xl p-3.5 pr-6 xl:grid-cols-[auto_1.05fr_1fr] xl:gap-x-6 xl:p-4 xl:pr-7"
+                  >
+                    <span className="row-span-2 grid size-14 place-items-center rounded-2xl bg-[linear-gradient(160deg,#fff0c9,#fdd77f)] shadow-[inset_0_1.5px_0_#fff,0_10px_18px_-10px_rgb(214_140_0/0.7)] xl:row-span-1 xl:size-17">
+                      <Icon className="size-7 xl:size-8" strokeWidth={1.9} aria-hidden="true" />
+                    </span>
+                    <h4 className="text-xl font-extrabold leading-tight tracking-[-0.025em] lg:text-[clamp(1.25rem,1.6vw,1.75rem)]">
+                      {gap.title}
+                    </h4>
+                    <p className="mt-1 leading-snug xl:mt-0">{gap.body}</p>
+                  </Reveal>
+                </li>
+              );
+            })}
           </ul>
         </div>
-        {/* Runs past the end of the section, into the navy below. */}
-        <div className="relative z-10 -mb-24 mt-10 h-[26rem] overflow-hidden [clip-path:polygon(0_0,100%_0,82%_100%,0_100%)] sm:h-[34rem] lg:-mb-40 lg:mt-0 lg:h-auto lg:min-h-[44rem]">
-          <PhotoSettle className="absolute inset-0">
-            <Image
-              src={photos.welder.src}
-              alt={photos.welder.alt}
-              fill
-              placeholder="blur"
-              sizes="(min-width: 1024px) 85vw, 120vw"
-              className="object-cover"
-              style={{ objectPosition: photos.welder.position }}
-            />
-          </PhotoSettle>
+        <div className="relative h-[21rem] sm:h-[30rem] lg:h-auto lg:min-h-[33rem]">
+          <LeaningPhoto
+            photo={photos.welder}
+            sizes="(min-width: 1024px) 65vw, 120vw"
+            className="-left-[14%] bottom-0 top-0 w-[108%] rounded-tr-[2.5rem] border-b-0 border-l-0 lg:rounded-r-[2.5rem]"
+          />
         </div>
       </div>
     </section>
