@@ -41,15 +41,19 @@ const promises = [
 
 const delay = (seconds: number) => ({ "--d": `${seconds}s` }) as CSSProperties;
 
-/** Desktop: the figure fills the height under the header and starts where the headline ends. */
+/**
+ * Desktop: the hero fills the window, but on short ones (laptops with display scaling) it runs past the fold
+ * rather than shrink. The figure stands on the closing curve, reaches the header and starts where the headline ends.
+ */
 const sizes = {
-  "--headline": "clamp(2.35rem, min(4.55vw, 8.6vh), 5.2rem)",
-  "--figure": "min(70vw, calc((min(100svh, 64rem) - 10.5rem) * 1.326))",
+  "--hero": "max(min(100svh, 64rem), min(62vw, 50rem))",
+  "--headline": "clamp(2.35rem, min(4.55vw, calc(var(--hero) * 0.086)), 5.2rem)",
+  "--figure": "min(70vw, calc((var(--hero) - 13.25rem) * 1.395))",
 } as CSSProperties;
 
 function Figure() {
   return (
-    <div className="relative mx-auto mt-6 w-[min(44rem,112%)] max-sm:-ml-[11%] lg:absolute lg:bottom-22 lg:left-[calc(var(--edge)+8.1*var(--headline)-0.06*var(--figure))] lg:-z-10 lg:mt-0 lg:w-(--figure)">
+    <div className="relative mx-auto mt-6 w-[min(44rem,112%)] max-sm:-ml-[11%] lg:absolute lg:bottom-30 lg:left-[calc(var(--edge)+8.1*var(--headline)-0.06*var(--figure))] lg:-z-10 lg:mt-0 lg:w-(--figure)">
       <div
         className="hero-figure relative"
         style={{ aspectRatio: `${photos.hero.src.width} / ${photos.hero.src.height}` }}
@@ -62,6 +66,7 @@ function Figure() {
           fetchPriority="high"
           quality={80}
           sizes="(min-width: 1024px) 70vw, 112vw"
+          className="[mask-image:linear-gradient(0deg,transparent,#000_9%)]"
         />
         <div className="absolute left-[57%] top-[89.5%]" aria-hidden="true">
           <span className="arc-pulse absolute -left-24 -top-24 size-48 rounded-full bg-[radial-gradient(circle,#fff_0%,rgb(255_236_190/0.95)_9%,rgb(255_180_80/0.55)_26%,rgb(255_140_50/0.18)_48%,transparent_70%)] lg:-left-36 lg:-top-36 lg:size-72" />
@@ -86,7 +91,7 @@ export function Hero({ verifyUrl }: { verifyUrl: string }) {
       id="top"
       data-nav="top"
       style={sizes}
-      className="day on-paper relative isolate flex flex-col overflow-hidden pt-(--header) lg:min-h-[min(100svh,64rem)]"
+      className="day on-paper relative isolate flex flex-col overflow-hidden pt-(--header) lg:min-h-(--hero)"
     >
       <Ribbon tone="day" eager className="-right-[30%] top-[22%] w-[190%] lg:-right-[4%] lg:top-[-6%] lg:w-[108%]" />
 
@@ -130,13 +135,13 @@ export function Hero({ verifyUrl }: { verifyUrl: string }) {
           {/* On phones the lanyard comes out from behind the button above; from tablets up, from under the header. */}
           <HeroBadge
             verifyUrl={verifyUrl}
-            className="absolute -inset-x-(--gutter) -bottom-8 -top-1 [--badge:min(8.25rem,34vw)] [--drop:1.9rem] sm:inset-0 sm:[--badge:9.5rem] sm:[--drop:min(6rem,11svh)] lg:left-[38%] lg:top-(--header) lg:[--badge:min(10.5rem,24svh)] xl:[--badge:min(13.5rem,26svh)]"
+            className="absolute -inset-x-(--gutter) -bottom-8 -top-1 [--badge:min(8.25rem,34vw)] [--drop:1.9rem] sm:inset-0 sm:[--badge:9.5rem] sm:[--drop:min(6rem,11svh)] lg:left-[38%] lg:top-(--header) lg:[--badge:min(10.5rem,calc(var(--hero)*0.24))] xl:[--badge:min(13.5rem,calc(var(--hero)*0.26))]"
           />
         </div>
       </div>
 
       {/* The hero ends on a shallow curve, with the promises floating across it. */}
-      <div className="relative z-10 -mt-9 pb-6 lg:-mt-6 lg:pb-8">
+      <div className="relative z-10 -mt-2 pb-6 lg:-mt-6 lg:pb-8">
         <svg
           viewBox="0 0 1440 200"
           preserveAspectRatio="none"
