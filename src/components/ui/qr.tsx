@@ -15,7 +15,7 @@ export function Qr({
       value={value}
       level="M"
       marginSize={2}
-      fgColor="#071426"
+      fgColor="#071F45"
       bgColor="#ffffff"
       title={title}
       className={className}

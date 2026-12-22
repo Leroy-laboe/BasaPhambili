@@ -1,28 +1,30 @@
 import Link from "next/link";
-import { BrushStroke } from "@/components/brand/brush-stroke";
 import { Reveal } from "@/components/ui/motion";
 import { VerificationDemo } from "@/components/ui/verification-demo";
 import { demoArtisan } from "@/lib/verification";
 
-function Stamp() {
+/** Fine arcs of light behind the card and phone. */
+function Orbits() {
   return (
     <svg
-      viewBox="0 0 200 200"
+      viewBox="0 0 1000 600"
+      preserveAspectRatio="none"
       aria-hidden="true"
-      className="absolute -right-20 bottom-4 -z-10 size-72 -rotate-12 text-gold-dark opacity-20 lg:bottom-auto lg:left-[52%] lg:right-auto lg:top-[27rem] lg:size-[25rem]"
+      className="absolute inset-y-0 right-0 -z-10 h-full w-full lg:w-[72%]"
+      fill="none"
     >
       <defs>
-        <path id="stamp-ring" d="M100 100m-76 0a76 76 0 1 1 152 0a76 76 0 1 1-152 0" />
+        <linearGradient id="orbit" x1="0" x2="1">
+          <stop stopColor="#fff" stopOpacity="0" />
+          <stop offset=".45" stopColor="#fff" />
+          <stop offset="1" stopColor="#ffdfbd" stopOpacity=".7" />
+        </linearGradient>
       </defs>
-      <g fill="none" stroke="currentColor">
-        <circle cx="100" cy="100" r="96" strokeWidth="3" />
-        <circle cx="100" cy="100" r="66" strokeWidth="2" />
-        <path d="M66 102l24 24 46-52" strokeWidth="9" />
+      <g stroke="url(#orbit)" strokeWidth="2.5">
+        <path d="M40 620C70 260 330 20 720 34C910 40 1010 150 1020 300" />
+        <path d="M-20 470C240 640 700 610 1020 330" opacity=".9" />
+        <path d="M180 640C260 430 640 470 1020 180" opacity=".5" />
       </g>
-      {/* Sized so the words fill the ring exactly once. Longer text gets cut off. */}
-      <text fill="currentColor" fontSize="16" fontWeight="800" letterSpacing="2.75">
-        <textPath href="#stamp-ring">SHOW IT • ASSESS IT • VERIFY IT • CARRY IT •</textPath>
-      </text>
     </svg>
   );
 }
@@ -31,30 +33,33 @@ export function Verification({ verifyUrl }: { verifyUrl: string }) {
   return (
     <section
       id="verification"
-      data-nav="verification"
-      className="on-paper grain overflow-x-clip bg-paper pb-24 pt-20 lg:pb-32 lg:pt-28"
+      data-nav="how-it-works"
+      className="haze on-paper fold-glow relative isolate z-10 -mt-(--fold) -scroll-mt-3 overflow-hidden rounded-tr-(--fold) pb-14 pt-14 lg:pb-12 lg:pt-14"
     >
-      <Stamp />
+      <Orbits />
       <div className="wrap">
         <VerificationDemo verifyUrl={verifyUrl}>
           <Reveal>
-            <h2 className="display text-[clamp(2.9rem,6.3vw,7.2rem)]">
+            <p className="eyebrow">The ID</p>
+            <h2 className="display mt-4 text-[clamp(2.5rem,3.9vw,4.7rem)]">
               A small scan.
               <br />A bigger opportunity.
             </h2>
-            <BrushStroke className="mt-3 w-[min(22rem,65%)]" />
           </Reveal>
           <Reveal delay={0.1}>
-            <p className="mt-6 max-w-[31rem] text-lg lg:text-xl">
-              Approved artisans carry an ID with a QR code. Before the job starts, a customer or employer scans it and
-              sees whether that person is verified.
+            <p className="mt-5 max-w-[27rem] text-lg">
+              Every verified artisan receives a BasaPhambili ID with a unique QR code. Customers and employers can scan
+              it to confirm their skills and status.
             </p>
           </Reveal>
         </VerificationDemo>
-        <p className="mt-10 max-w-[46rem] text-[0.95rem] lg:mt-14">
-          {demoArtisan.name} and ID {demoArtisan.id} are sample data, not a real artisan. The QR code works: scan it with
-          your phone, or{" "}
-          <Link href={`/verify/${demoArtisan.id}`} className="font-bold underline decoration-gold decoration-2 underline-offset-4">
+        <p className="mt-8 max-w-[44rem] text-[0.95rem] lg:mt-6">
+          {demoArtisan.name} and ID {demoArtisan.id} are sample data, not a real artisan. The QR code works: scan it
+          with your phone, or{" "}
+          <Link
+            href={`/verify/${demoArtisan.id}`}
+            className="font-bold underline decoration-gold decoration-2 underline-offset-4"
+          >
             open the demo profile page
           </Link>
           .

@@ -23,11 +23,11 @@ function Verified({ artisan }: { artisan: ArtisanRecord }) {
         </p>
       )}
       <div className="grid gap-8 p-6 sm:grid-cols-[13rem_1fr] sm:p-10">
-        <div className="relative aspect-[4/5] w-44 overflow-hidden rounded-xl bg-[#a9acb0] sm:w-full">
-          <Image src={photos.idPortrait.src} alt="" fill sizes="220px" className="object-cover" />
+        <div className="relative aspect-[4/5] w-44 overflow-hidden rounded-3xl bg-[#a9acb0] sm:w-full">
+          <Image src={photos.idPortrait.src} alt="" fill preload sizes="220px" className="object-cover" />
         </div>
         <div>
-          <p className="inline-flex items-center gap-2 rounded-md bg-verified px-3.5 py-2 font-extrabold text-white">
+          <p className="inline-flex items-center gap-2 rounded-full bg-verified px-4 py-2 font-extrabold text-white">
             <BadgeCheck size={21} aria-hidden="true" /> Verified artisan
           </p>
           <h1 className="display mt-4 text-5xl">{artisan.name}</h1>
@@ -76,8 +76,8 @@ export default async function VerifyPage({ params }: { params: Promise<{ id: str
   return (
     <>
       <Header />
-      <main id="main" className="on-paper grain min-h-svh bg-paper px-5 pb-24 pt-[calc(var(--header)+3rem)]">
-        <div className="mx-auto max-w-3xl overflow-hidden rounded-xl bg-white shadow-[0_30px_50px_-30px_rgb(7_20_38/0.6)]">
+      <main id="main" className="day on-paper min-h-svh px-5 pb-24 pt-[calc(var(--header)+3rem)]">
+        <div className="mx-auto max-w-3xl overflow-hidden rounded-[2.25rem] border-2 border-white bg-white shadow-lift">
           {result.status === "verified" ? <Verified artisan={result.artisan} /> : <Unavailable id={id} />}
         </div>
         <p className="mx-auto mt-8 max-w-3xl">

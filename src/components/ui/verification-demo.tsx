@@ -1,12 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { BadgeCheck, Check, LoaderCircle, MapPin, RotateCcw, ScanLine, Wrench } from "lucide-react";
+import { ArrowRight, BadgeCheck, Check, LoaderCircle, MapPin, RotateCcw, ScanLine, Wrench } from "lucide-react";
 import { AnimatePresence, m } from "framer-motion";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Logo, LogoMark } from "@/components/brand/logo";
 import { ArtisanCard } from "@/components/ui/artisan-card";
 import { Qr } from "@/components/ui/qr";
+import { PLAY_DEMO } from "@/components/ui/watch-demo-link";
 import { photos } from "@/lib/photos";
 import { demoArtisan } from "@/lib/verification";
 
@@ -26,7 +27,7 @@ const screen = {
   animate: { opacity: 1 },
   exit: { opacity: 0 },
   transition: { duration: 0.22 },
-  className: "absolute inset-0 flex flex-col px-5 pb-6 pt-12",
+  className: "absolute inset-0 flex flex-col px-5 pb-7 pt-11",
 };
 
 function PhoneScreen({ step, verifyUrl }: { step: Step; verifyUrl: string }) {
@@ -36,19 +37,19 @@ function PhoneScreen({ step, verifyUrl }: { step: Step; verifyUrl: string }) {
         <m.div key="ready" {...screen}>
           <Logo className="self-center text-lg" />
           <div className="flex grow flex-col items-center justify-center text-center">
-            <ScanLine size={76} strokeWidth={1.4} className="text-gold" aria-hidden="true" />
-            <p className="mt-5 text-xl font-extrabold leading-tight">Point your camera at the artisan’s ID</p>
+            <ScanLine size={84} strokeWidth={1.3} className="text-gold" aria-hidden="true" />
+            <p className="mt-5 max-w-[10rem] text-lg font-bold leading-snug">Scan artisan ID to verify</p>
           </div>
           <p className="text-center text-sm">Demo</p>
         </m.div>
       )}
       {step === "scanning" && (
         <m.div key="scanning" {...screen}>
-          <div className="absolute inset-0 bg-[#4b443a]" />
-          <div className="relative m-auto w-[78%] rotate-2 rounded-lg bg-white p-1.5">
+          <div className="absolute inset-0 bg-[linear-gradient(160deg,#4d5f7c,#1b2a44)]" />
+          <div className="relative m-auto w-[78%] rotate-2 rounded-2xl bg-white p-2">
             <Qr value={verifyUrl} />
             <m.div
-              className="absolute inset-x-[-9%] h-[3px] bg-gold shadow-[0_0_16px_3px_#d5a32b]"
+              className="absolute inset-x-[-9%] h-[3px] bg-gold rounded-full shadow-[0_0_16px_3px_#fdbb1c]"
               initial={{ top: "4%" }}
               animate={{ top: ["4%", "96%", "4%"] }}
               transition={{ duration: 1.5, ease: "easeInOut" }}
@@ -59,7 +60,7 @@ function PhoneScreen({ step, verifyUrl }: { step: Step; verifyUrl: string }) {
       )}
       {step === "checking" && (
         <m.div key="checking" {...screen}>
-          <LogoMark className="h-9 self-center" />
+          <LogoMark className="h-14 w-auto self-center" />
           <ul className="m-auto space-y-5 text-lg font-bold">
             {checks.map((check, i) => (
               <m.li
@@ -79,30 +80,22 @@ function PhoneScreen({ step, verifyUrl }: { step: Step; verifyUrl: string }) {
       {step === "result" && (
         <m.div key="result" {...screen}>
           <Logo className="self-center text-lg" />
-          <p className="mt-4 rounded bg-gold py-1.5 text-center text-sm font-extrabold text-ink">
-            DEMO PROFILE: SAMPLE DATA
+          <p className="mt-3 rounded-full bg-gold py-1.5 text-center text-sm font-extrabold text-ink">
+            Demo profile: sample data
           </p>
-          <div className="relative mx-auto mt-5 size-28 overflow-hidden lg:size-32 rounded-xl bg-[#a9acb0]">
+          <div className="relative mx-auto mt-4 size-28 overflow-hidden rounded-3xl border-2 border-white/70 bg-[#a9acb0]">
             <Image src={photos.idPortrait.src} alt="" fill sizes="120px" className="object-cover object-top" />
           </div>
           <p className="mt-3 text-center text-2xl font-black tracking-tight">{demoArtisan.name}</p>
           <m.p
-            className="mx-auto mt-2 flex items-center gap-2 rounded bg-verified px-4 py-2 font-extrabold"
+            className="mx-auto mt-2 flex items-center gap-2 rounded-full bg-verified px-4 py-2 font-extrabold"
             initial={{ scale: 0.7 }}
             animate={{ scale: 1 }}
             transition={{ type: "spring", stiffness: 420, damping: 18, delay: 0.15 }}
           >
             <BadgeCheck size={20} aria-hidden="true" /> Verified artisan
           </m.p>
-          <ul className="mt-6 hidden space-y-2.5 border-y border-white/25 py-5 font-semibold lg:block">
-            {["Video evidence reviewed", "Practical assessment passed"].map((item) => (
-              <li key={item} className="flex items-center gap-2.5">
-                <Check size={18} strokeWidth={3.5} className="text-gold" aria-hidden="true" />
-                {item}
-              </li>
-            ))}
-          </ul>
-          <dl className="mt-auto space-y-2.5 text-[0.95rem]">
+          <dl className="mt-auto space-y-2 rounded-2xl border border-white/20 bg-white/8 px-4 py-3 text-[0.95rem]">
             <div className="flex items-center gap-2.5">
               <dt>
                 <Wrench size={17} className="text-gold" aria-hidden="true" />
@@ -143,20 +136,44 @@ export function VerificationDemo({ verifyUrl, children }: { verifyUrl: string; c
     return () => clearTimeout(timer);
   }, [step, busy]);
 
-  function run() {
+  const run = useCallback(() => {
     setStep("scanning");
     // On small screens the phone sits below the button, so bring it into view.
     const box = phone.current?.getBoundingClientRect();
     if (box && box.bottom > window.innerHeight) {
       phone.current?.scrollIntoView({ block: "center" });
     }
-  }
+  }, []);
+
+  // "Watch how it works" in the hero: wait for the page to get here, then play.
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    const play = () => {
+      setStep("ready");
+      clearTimeout(timer);
+      // Slow devices take longer to scroll, so watch for the page to settle rather than guess a time.
+      let last = -1;
+      let still = 0;
+      const wait = () => {
+        still = window.scrollY === last ? still + 1 : 0;
+        last = window.scrollY;
+        if (still >= 3) run();
+        else timer = setTimeout(wait, 100);
+      };
+      timer = setTimeout(wait, 300);
+    };
+    window.addEventListener(PLAY_DEMO, play);
+    return () => {
+      window.removeEventListener(PLAY_DEMO, play);
+      clearTimeout(timer);
+    };
+  }, [run]);
 
   return (
-    <div className="grid gap-y-12 lg:grid-cols-[minmax(0,1fr)_21.5rem] lg:gap-x-14 xl:gap-x-24">
-      <div className="lg:col-start-1 lg:row-start-1">
+    <div className="grid items-center gap-y-10 lg:grid-cols-[minmax(0,31fr)_minmax(0,44fr)_minmax(0,25fr)] lg:gap-x-[3.2vw]">
+      <div className="lg:-mr-6">
         {children}
-        <button type="button" onClick={run} disabled={busy} className="btn btn-navy mt-8 min-w-[13.5rem] text-lg">
+        <button type="button" onClick={run} disabled={busy} className="btn btn-navy mt-7 min-w-[11.5rem]">
           {busy ? (
             <>
               <LoaderCircle size={20} className="animate-spin" aria-hidden="true" /> Checking…
@@ -167,7 +184,7 @@ export function VerificationDemo({ verifyUrl, children }: { verifyUrl: string; c
             </>
           ) : (
             <>
-              <ScanLine size={22} aria-hidden="true" /> Try verification
+              Try the scan <ArrowRight size={20} className="go" aria-hidden="true" />
             </>
           )}
         </button>
@@ -178,23 +195,31 @@ export function VerificationDemo({ verifyUrl, children }: { verifyUrl: string; c
 
       <m.div
         data-reveal
-        className="lg:col-start-1 lg:row-start-2 lg:pl-[6%]"
-        initial={{ opacity: 0, y: 60, rotate: -7 }}
-        whileInView={{ opacity: 1, y: 0, rotate: -2.5 }}
+        className="[transform-style:preserve-3d]"
+        initial={{ opacity: 0, y: 60, rotate: -9 }}
+        whileInView={{ opacity: 1, y: 0, rotate: -4 }}
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.9, ease: [0.2, 0.7, 0.2, 1] }}
       >
-        <ArtisanCard verifyUrl={verifyUrl} className="w-full max-w-[43rem]" />
+        <div className="[transform:perspective(1400px)_rotateY(-11deg)_rotateX(5deg)]">
+          <ArtisanCard verifyUrl={verifyUrl} className="mx-auto w-full max-w-[44rem]" />
+        </div>
       </m.div>
 
-      <div
-        ref={phone}
-        className="mx-auto w-[18.5rem] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-6 lg:w-full lg:rotate-3 lg:self-start"
-      >
-        <div className="rounded-[3rem] border-2 border-[#5d6776] bg-[#04090f] p-2.5 shadow-[0_40px_60px_-25px_rgb(7_20_38/0.7)]">
-          <div className="relative h-[37rem] overflow-hidden lg:h-[43rem] rounded-[2.4rem] bg-navy text-white">
-            <PhoneScreen step={step} verifyUrl={verifyUrl} />
-            <div className="absolute left-1/2 top-2.5 h-6 w-24 -translate-x-1/2 rounded-full bg-[#04090f]" aria-hidden="true" />
+      <div ref={phone} className="mx-auto w-[17.5rem] lg:rotate-3 xl:w-[18.5rem]">
+        <div className="rounded-[3rem] bg-[linear-gradient(120deg,#f3f6fb,#8794a8_30%,#e9eef6_55%,#6b788d)] p-[3px] shadow-[0_45px_60px_-28px_rgb(7_31_69/0.75)]">
+          <div className="rounded-[2.85rem] bg-[#050d1c] p-2.5">
+            <div className="relative h-[34rem] overflow-hidden rounded-[2.3rem] bg-[radial-gradient(90%_45%_at_100%_92%,rgb(70_150_255/0.75),transparent_70%),linear-gradient(180deg,#0a2a5c,#031b45)] text-white">
+              <PhoneScreen step={step} verifyUrl={verifyUrl} />
+              <div
+                className="absolute left-1/2 top-2 h-6 w-24 -translate-x-1/2 rounded-full bg-[#050d1c]"
+                aria-hidden="true"
+              />
+              <div
+                className="absolute bottom-2 left-1/2 h-1 w-24 -translate-x-1/2 rounded-full bg-white/70"
+                aria-hidden="true"
+              />
+            </div>
           </div>
         </div>
       </div>
