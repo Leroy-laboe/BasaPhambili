@@ -18,8 +18,8 @@ const bounds: Record<MapView, L.LatLngBoundsExpression> = {
   ],
 };
 
-const base: L.PathOptions = { color: "#775606", weight: 1.5, fillColor: "#D5A32B", fillOpacity: 0.34 };
-const selected: L.PathOptions = { color: "#071426", weight: 2.5, fillColor: "#102D53", fillOpacity: 0.72 };
+const base: L.PathOptions = { color: "#9A6500", weight: 1.5, fillColor: "#FDBB1C", fillOpacity: 0.42 };
+const selected: L.PathOptions = { color: "#071F45", weight: 2.5, fillColor: "#0A2F63", fillOpacity: 0.78 };
 
 function Camera({ view }: { view: MapView }) {
   const map = useMap();
@@ -94,7 +94,7 @@ export default function LeafletMap({
       {(province || problem) && (
         <p
           role="status"
-          className="pointer-events-none absolute left-4 right-4 top-4 z-10 ml-auto w-fit bg-navy px-4 py-2 font-bold text-white"
+          className="pointer-events-none absolute left-4 right-4 top-4 z-10 ml-auto w-fit rounded-full bg-navy px-5 py-2 font-bold text-white"
         >
           {province ?? problem}
         </p>
