@@ -1,17 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  --color-navy: #102d53;
-  --color-navy-deep: #0b2040;
-  --color-ink: #071426;
-  --color-gold: #d5a32b;
-  --color-gold-dark: #775606;
-  --color-paper: #f4eee4;
-  --color-paper-deep: #e9decb;
-  --color-verified: #1d7344;
+  --color-ink: #071f45;
+  --color-navy: #0a2f63;
+  --color-navy-deep: #021a40;
+  --color-gold: #fdbb1c;
+  --color-gold-dark: #7d5200;
+  --color-sky: #e6eeff;
+  --color-sky-deep: #6fa9e4;
+  --color-paper: #fef5ec;
+  --color-paper-deep: #fbe8d3;
+  --color-verified: #0a7f3f;
 
   --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
-  --font-marker: var(--font-caveat-brush), cursive;
+
+  --shadow-soft: 0 14px 34px -18px rgb(7 31 69 / 0.28);
+  --shadow-lift: 0 30px 50px -26px rgb(7 31 69 / 0.5);
 
   --ease-forward: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
@@ -19,16 +23,18 @@
 @layer base {
   :root {
     --gutter: clamp(1.25rem, 5vw, 5.5rem);
-    --page: 120rem;
+    --page: 110rem;
     /* Left edge of .wrap, for full-width sections whose text must line up with it. */
     --edge: max(var(--gutter), calc((100vw - var(--page)) / 2 + var(--gutter)));
-    --header: 4.75rem;
+    --header: 5rem;
+    /* Radius of the big corners where one section folds over the next. */
+    --fold: clamp(2.5rem, 7vw, 7rem);
   }
 
   html {
     scroll-behavior: smooth;
     scroll-padding-top: calc(var(--header) + 0.75rem);
-    background: var(--color-ink);
+    background: var(--color-navy-deep);
   }
 
   body {
@@ -82,63 +88,75 @@
   .display-caps {
     font-weight: 900;
     text-transform: uppercase;
-    letter-spacing: -0.03em;
-    line-height: 0.94;
+    letter-spacing: -0.025em;
+    line-height: 1;
   }
 
   .display {
     font-weight: 900;
-    letter-spacing: -0.045em;
-    line-height: 0.98;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
   }
 
   .eyebrow {
     display: flex;
     align-items: center;
-    gap: 0.9rem;
-    font-size: 0.8125rem;
-    font-weight: 700;
-    letter-spacing: 0.09em;
+    gap: 0.6rem;
+    font-size: 0.875rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
     text-transform: uppercase;
   }
 
   .eyebrow::before {
     content: "";
-    width: 2.25rem;
-    height: 3px;
-    background: var(--color-gold);
+    width: 1.75rem;
+    height: 1rem;
+    border-radius: 0.375rem;
+    background:
+      linear-gradient(var(--color-ink) 0 0) center / 0.7rem 2.5px no-repeat,
+      var(--color-gold);
   }
 
-  /* Fine printed grain. A small tile, so it costs almost nothing to paint. */
-  .grain {
-    position: relative;
-    isolation: isolate;
+  /* Glass ------------------------------------------------------------- */
+
+  .glass {
+    border: 1px solid rgb(255 255 255 / 0.85);
+    background: rgb(255 255 255 / 0.55);
+    box-shadow: var(--shadow-soft);
+    backdrop-filter: blur(18px) saturate(1.3);
   }
 
-  .grain::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: url("/textures/grain.png");
-    opacity: 0.3;
-    pointer-events: none;
+  .glass-dark {
+    border: 1px solid rgb(255 255 255 / 0.28);
+    background: rgb(4 26 60 / 0.62);
+    box-shadow: 0 18px 40px -18px rgb(2 16 40 / 0.7);
+    backdrop-filter: blur(14px) saturate(1.3);
   }
+
+  /* Buttons ------------------------------------------------------------ */
 
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.65rem;
+    gap: 0.6rem;
     min-height: 3.25rem;
-    padding: 0.7rem 1.5rem;
-    border-radius: 0.5rem;
+    padding: 0.7rem 1.6rem;
+    border: 1.5px solid transparent;
+    border-radius: 999px;
     font-weight: 700;
     line-height: 1.2;
     transition:
       background-color 0.25s,
       color 0.25s,
-      border-color 0.25s;
+      border-color 0.25s,
+      box-shadow 0.25s,
+      transform 0.25s var(--ease-forward);
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
   }
 
   .btn svg {
@@ -146,36 +164,82 @@
     transition: transform 0.35s var(--ease-forward);
   }
 
-  .btn:hover svg {
-    transform: translateX(4px);
+  .btn:hover svg.go {
+    transform: translate(3px, var(--rise, 0));
   }
 
   .btn-gold {
-    background: var(--color-gold);
+    background: linear-gradient(180deg, #ffd24d, #fdb714) border-box;
     color: var(--color-ink);
+    box-shadow:
+      inset 0 1.5px 0 rgb(255 255 255 / 0.6),
+      0 14px 26px -14px rgb(214 140 0 / 0.85);
   }
 
   .btn-gold:hover {
-    background: #e6b742;
-  }
-
-  .btn-line {
-    border: 1.5px solid currentColor;
-  }
-
-  .btn-line:hover {
-    background: #fff;
-    border-color: #fff;
-    color: var(--color-ink);
+    box-shadow:
+      inset 0 1.5px 0 rgb(255 255 255 / 0.6),
+      0 20px 32px -14px rgb(214 140 0 / 0.95);
   }
 
   .btn-navy {
-    background: var(--color-navy);
+    background: linear-gradient(180deg, #13498f, #062350) border-box;
+    color: #fff;
+    box-shadow:
+      inset 0 1.5px 0 rgb(255 255 255 / 0.28),
+      0 16px 28px -14px rgb(6 35 80 / 0.8);
+  }
+
+  .btn-line {
+    border-color: currentColor;
+  }
+
+  .btn-line:hover {
+    background: rgb(255 255 255 / 0.16);
+  }
+
+  .btn-glass {
+    border-color: #fff;
+    background: rgb(255 255 255 / 0.6);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-soft);
+    backdrop-filter: blur(12px);
+  }
+
+  .btn-glass:hover {
+    background: rgb(255 255 255 / 0.9);
+  }
+
+  /* Surfaces ------------------------------------------------------------ */
+
+  .dusk {
+    background:
+      radial-gradient(60% 90% at 100% 0%, rgb(64 140 220 / 0.3), transparent 70%),
+      radial-gradient(50% 80% at 0% 0%, rgb(38 104 184 / 0.4), transparent 70%),
+      linear-gradient(180deg, #03234f, #021a40);
     color: #fff;
   }
 
-  .btn-navy:hover {
-    background: var(--color-ink);
+  .day {
+    background:
+      radial-gradient(34% 46% at 78% 88%, rgb(255 232 208 / 0.85), transparent 72%),
+      radial-gradient(40% 70% at 0% 100%, rgb(255 226 200 / 0.8), transparent 70%),
+      linear-gradient(98deg, #f4f7ff 8%, #dbe7ff 38%, #97c1f0 70%, #4d91d8);
+  }
+
+  .haze {
+    background:
+      radial-gradient(38% 60% at 60% 30%, rgb(255 214 190 / 0.75), transparent 72%),
+      radial-gradient(46% 80% at 82% 62%, rgb(176 199 255 / 0.85), transparent 72%),
+      radial-gradient(34% 70% at 46% 78%, rgb(214 208 255 / 0.7), transparent 72%),
+      var(--color-paper);
+  }
+
+  /* A lit edge along the top of a section that folds over the one before it. */
+  .fold-glow {
+    box-shadow:
+      0 -1px 0 rgb(255 255 255 / 0.9),
+      0 -14px 60px rgb(150 190 255 / 0.55);
   }
 }
 
@@ -183,8 +247,8 @@
 
 .hero-line {
   display: block;
-  overflow: clip;
-  overflow-clip-margin: 0.12em;
+  /* Hides the line until it rises, with room at the sides for a longer line. */
+  clip-path: inset(-0.2em -1em);
 }
 
 .hero-line > span {
@@ -211,26 +275,71 @@
   }
 }
 
-.hero-photo {
-  animation: settle 2.4s var(--ease-forward) both;
+.hero-figure {
+  animation: arrive 1.5s var(--ease-forward) both;
+  animation-delay: 0.1s;
 }
 
-@keyframes settle {
+@keyframes arrive {
   from {
-    transform: scale(1.07);
+    transform: translateX(3.5rem);
+    opacity: 0;
   }
 }
 
-.draw {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: draw 1.8s var(--ease-forward) forwards;
-  animation-delay: var(--d, 0.5s);
+/* The gold block behind PROOF wipes in after the headline has landed. */
+.marked {
+  position: relative;
+  display: inline-block;
+  padding-inline: 0.22em;
+  isolation: isolate;
 }
 
-@keyframes draw {
+.marked::before {
+  content: "";
+  position: absolute;
+  inset: -0.02em 0 -0.04em;
+  z-index: -1;
+  border-radius: 0.2em;
+  background: linear-gradient(180deg, #ffd24d, #fdb714);
+  box-shadow: 0 14px 30px -14px rgb(214 140 0 / 0.8);
+  transform-origin: 0 50%;
+  animation: mark 0.7s 0.95s var(--ease-forward) both;
+}
+
+@keyframes mark {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.ribbon-drift {
+  animation: drift 18s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
   to {
-    stroke-dashoffset: 0;
+    transform: translate3d(-2.5%, 2%, 0) scale(1.05);
+  }
+}
+
+.arc-pulse {
+  animation: arc 2.6s ease-in-out infinite;
+}
+
+@keyframes arc {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: scale(0.95);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  60% {
+    opacity: 0.85;
+    transform: scale(1);
   }
 }
 
@@ -239,8 +348,8 @@
   width: var(--s);
   height: var(--s);
   border-radius: 50%;
-  background: #ffc861;
-  box-shadow: 0 0 6px 1px rgb(255 168 50 / 0.7);
+  background: #ffe2a3;
+  box-shadow: 0 0 7px 2px rgb(255 150 40 / 0.85);
   opacity: 0;
   animation: ember var(--t) linear infinite;
   animation-delay: var(--d);
@@ -263,37 +372,19 @@
   }
 }
 
-.badge-swing {
-  transform-origin: 50% 0;
-  animation: swing 7s ease-in-out infinite;
+/* Slanted photo frames ------------------------------------------------- */
+/* One slant for every photo frame. Skewing the frame
+   (rather than clipping it) keeps the corners round. */
+
+.lean {
+  overflow: hidden;
+  transform: skewX(-9deg);
 }
 
-@keyframes swing {
-  0%,
-  100% {
-    transform: rotate(-1.4deg);
-  }
-  50% {
-    transform: rotate(1.6deg);
-  }
-}
-
-/* Slanted photography ------------------------------------------------- */
-/* The angle comes from the slash in the BasaPhambili mark. */
-
-.slant {
-  --cut: clamp(1.5rem, 5vw, 5rem);
-  clip-path: polygon(var(--cut) 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%);
-}
-
-.slant-start {
-  --cut: clamp(1.5rem, 5vw, 5rem);
-  clip-path: polygon(0 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%);
-}
-
-.slant-end {
-  --cut: clamp(1.5rem, 5vw, 5rem);
-  clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%);
+.lean > * {
+  position: absolute;
+  inset: 0 -14%;
+  transform: skewX(9deg);
 }
 
 /* ID card: everything is sized in em, and 1em follows the card's width. */
@@ -306,18 +397,28 @@
   font-size: 2.5cqi;
 }
 
+/* Carousel -------------------------------------------------------------- */
+
+.rail {
+  scrollbar-width: none;
+}
+
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
 /* Map ------------------------------------------------------------------ */
 
 .map .leaflet-container {
   height: 100%;
   width: 100%;
-  background: var(--color-paper-deep);
+  background: var(--color-sky);
   font-family: var(--font-sans);
 }
 
 .map .leaflet-tile-pane {
-  /* Warms OpenStreetMap's white background towards the page's paper colour. */
-  filter: grayscale(1) brightness(0.9) sepia(0.3);
+  /* Cools OpenStreetMap's colours towards the page's sky blue. */
+  filter: grayscale(1) sepia(0.35) hue-rotate(178deg) saturate(1.5) brightness(1.02);
 }
 
 .map .leaflet-interactive {
@@ -329,7 +430,8 @@
 
 .map .leaflet-tooltip {
   border: 0;
-  border-radius: 4px;
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
   background: var(--color-navy);
   color: #fff;
   font-weight: 700;
@@ -352,6 +454,10 @@
     animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .ribbon-drift {
+    animation: none;
   }
 
   .ember {

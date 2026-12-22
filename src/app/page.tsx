@@ -9,7 +9,6 @@ import { Opportunity } from "@/components/sections/opportunity";
 import { Solution } from "@/components/sections/solution";
 import { Traction } from "@/components/sections/traction";
 import { Verification } from "@/components/sections/verification";
-import { EnquiryProvider } from "@/components/ui/enquiry-context";
 import { getSiteUrl } from "@/lib/site-url";
 import { demoArtisan } from "@/lib/verification";
 
@@ -17,7 +16,7 @@ export default function Home() {
   const verifyUrl = `${getSiteUrl()}/verify/${demoArtisan.id}`;
 
   return (
-    <EnquiryProvider>
+    <>
       <Header home />
       <main id="main">
         <Hero verifyUrl={verifyUrl} />
@@ -31,6 +30,6 @@ export default function Home() {
         <FinalCall />
       </main>
       <Footer home />
-    </EnquiryProvider>
+    </>
   );
 }

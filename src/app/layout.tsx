@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Caveat_Brush, Figtree } from "next/font/google";
+import { Figtree } from "next/font/google";
 import type { ReactNode } from "react";
+import { EnquiryProvider } from "@/components/ui/enquiry-context";
 import { MotionProvider } from "@/components/ui/motion";
 import { site } from "@/lib/content";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree", style: ["normal", "italic"] });
-const caveatBrush = Caveat_Brush({ subsets: ["latin"], weight: "400", variable: "--font-caveat-brush" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
@@ -23,11 +23,11 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#071426" };
+export const viewport: Viewport = { themeColor: "#f1f5ff" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${figtree.variable} ${caveatBrush.variable}`} data-scroll-behavior="smooth">
+    <html lang="en" className={figtree.variable} data-scroll-behavior="smooth">
       <head>
         {/* Scroll reveals start hidden; without JavaScript, show everything. */}
         <noscript>
@@ -37,11 +37,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <a
           href="#main"
-          className="sr-only z-[60] bg-gold px-5 py-3 font-bold text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+          className="sr-only z-[60] rounded-full bg-gold px-5 py-3 font-bold text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
         >
           Skip to content
         </a>
-        <MotionProvider>{children}</MotionProvider>
+        <MotionProvider>
+          <EnquiryProvider>{children}</EnquiryProvider>
+        </MotionProvider>
       </body>
     </html>
   );

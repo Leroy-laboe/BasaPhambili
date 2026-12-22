@@ -1,12 +1,12 @@
 import { useId } from "react";
 
 /**
- * Chevron course, after the patterned walling at Great Zimbabwe. Decorative.
- * Rows are half of `size` apart, so give the parent a height that is a multiple of that.
+ * Nested chevrons, after the patterned walling at Great Zimbabwe. Decorative.
+ * Fills its parent; one repeat is `size` wide and `size` tall.
  */
 export function ChevronBand({
   className,
-  color = "#071426",
+  color = "#071F45",
   size = 26,
 }: {
   className?: string;
@@ -14,13 +14,19 @@ export function ChevronBand({
   size?: number;
 }) {
   const id = useId();
+  const rows = [0, 0.25, 0.5, 0.75];
   return (
-    <svg className={className} aria-hidden="true" width="100%" height="100%" preserveAspectRatio="none">
+    <svg className={className} aria-hidden="true" width="100%" height="100%">
       <defs>
         <pattern id={id} width={size} height={size} patternUnits="userSpaceOnUse">
-          <g fill="none" stroke={color} strokeWidth={size / 11}>
-            <path d={`M0 ${size * 0.43}L${size / 2} ${size * 0.07}L${size} ${size * 0.43}`} />
-            <path d={`M0 ${size * 0.93}L${size / 2} ${size * 0.57}L${size} ${size * 0.93}`} />
+          <g fill="none" stroke={color} strokeWidth={size / 10} strokeLinejoin="round">
+            {/* Each row is drawn once more above the tile so the strokes meet across repeats. */}
+            {[-0.5, -0.25, ...rows].map((y) => (
+              <path
+                key={y}
+                d={`M${-size * 0.1} ${size * (y + 0.56)}L${size / 2} ${size * (y + 0.06)}L${size * 1.1} ${size * (y + 0.56)}`}
+              />
+            ))}
           </g>
         </pattern>
       </defs>
