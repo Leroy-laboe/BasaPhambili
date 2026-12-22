@@ -1,72 +1,74 @@
 "use client";
 
-import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Handshake, MessageCircle, Search, UserRoundPlus } from "lucide-react";
+import { Ribbon } from "@/components/brand/ribbon";
 import { useEnquiry } from "@/components/ui/enquiry-context";
 import { EnquiryForm } from "@/components/ui/enquiry-form";
-import { PhotoSettle, Reveal } from "@/components/ui/motion";
+import { Reveal } from "@/components/ui/motion";
 import { cn } from "@/lib/cn";
 import { enquiryForms, intents } from "@/lib/enquiry";
-import { photos } from "@/lib/photos";
+
+const icons = { partner: Handshake, artisan: UserRoundPlus, find: Search, contact: MessageCircle };
 
 export function FinalCall() {
   const { intent, setIntent } = useEnquiry();
 
   return (
-    <section className="relative isolate bg-ink">
-      <div className="absolute inset-x-0 top-0 -z-10 h-[46rem] overflow-hidden lg:h-[62rem]">
-        <PhotoSettle className="absolute inset-0">
-          <Image
-            src={photos.sunset.src}
-            alt={photos.sunset.alt}
-            fill
-            placeholder="blur"
-            sizes="100vw"
-            className="object-cover"
-            style={{ objectPosition: photos.sunset.position }}
-          />
-        </PhotoSettle>
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(7_20_38/0.9),rgb(7_20_38/0.66)_36%,rgb(7_20_38/0.05)_60%,#071426)]" />
-      </div>
-
-      <div className="wrap pb-20 pt-28 lg:pb-28 lg:pt-44">
+    <section className="day on-paper fold-glow relative isolate z-30 -mt-(--fold) overflow-hidden rounded-tr-(--fold) pb-[calc(var(--fold)+3rem)] pt-16 lg:pt-20">
+      <Ribbon tone="day" className="-right-[60%] top-0 w-[220%] lg:-right-[4%] lg:-top-[6%] lg:w-[110%]" />
+      <div className="wrap">
         <Reveal>
-          <h2 className="display-caps text-[clamp(2.7rem,5.6vw,5.9rem)] text-white">
+          <h2 className="display-caps text-[clamp(2.35rem,4.2vw,5.2rem)]">
             Talent is everywhere.
             <br />
-            Opportunity should be too.
+            Opportunity <span className="min-[360px]:whitespace-nowrap">should be too.</span>
           </h2>
         </Reveal>
 
         <div
           id="enquire"
-          data-nav="investment"
-          className="on-paper mt-16 grid bg-paper lg:mt-40 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
+          className="glass mt-9 grid gap-4 rounded-[2.25rem] p-3 lg:mt-11 lg:grid-cols-[minmax(0,2fr)_minmax(0,3.4fr)] lg:p-4"
         >
-          <div role="group" aria-label="What would you like to do?" className="flex flex-col bg-navy text-white">
-            {intents.map((id) => (
-              <button
-                key={id}
-                type="button"
-                aria-pressed={intent === id}
-                onClick={() => setIntent(id)}
-                className={cn(
-                  "flex grow items-center justify-between gap-4 border-b border-white/25 px-6 py-4 text-left text-xl font-extrabold leading-tight tracking-[-0.02em] transition-colors last:border-0 focus-visible:-outline-offset-4 focus-visible:outline-white lg:px-10 lg:py-6 lg:text-[1.7rem]",
-                  intent === id ? "bg-gold text-ink" : "hover:bg-navy-deep",
-                )}
-              >
-                {enquiryForms[id].cta}
-                <ArrowRight
+          <div role="group" aria-label="What would you like to do?" className="grid content-start gap-2 lg:gap-2.5">
+            {intents.map((id) => {
+              const Icon = icons[id];
+              const on = intent === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => setIntent(id)}
                   className={cn(
-                    "shrink-0 transition-transform duration-300 ease-forward",
-                    intent === id ? "rotate-90 lg:rotate-0" : "-translate-x-1 opacity-70",
+                    "flex items-center gap-4 rounded-[1.5rem] p-3 pr-5 text-left text-lg font-extrabold leading-tight tracking-[-0.015em] transition-[background-color,box-shadow] duration-300 lg:p-4 lg:pr-6 lg:text-xl",
+                    on
+                      ? "bg-[linear-gradient(180deg,#13498f,#062350)] text-white shadow-lift"
+                      : "bg-white/60 hover:bg-white",
                   )}
-                  aria-hidden="true"
-                />
-              </button>
-            ))}
+                >
+                  <span
+                    className={cn(
+                      "grid size-12 shrink-0 place-items-center rounded-2xl text-ink lg:size-14",
+                      on
+                        ? "bg-[linear-gradient(180deg,#ffd24d,#fdb714)]"
+                        : "bg-[linear-gradient(160deg,#fff0c9,#fdd77f)]",
+                    )}
+                  >
+                    <Icon size={25} strokeWidth={1.9} aria-hidden="true" />
+                  </span>
+                  <span className="grow">{enquiryForms[id].cta}</span>
+                  <ArrowRight
+                    className={cn(
+                      "shrink-0 transition-[transform,opacity] duration-300 ease-forward",
+                      on ? "rotate-90 lg:rotate-0" : "-translate-x-1 opacity-60",
+                    )}
+                    aria-hidden="true"
+                  />
+                </button>
+              );
+            })}
           </div>
-          <div className="px-6 py-10 lg:min-h-[43rem] lg:px-14 lg:py-14">
+          <div className="rounded-[1.5rem] bg-white px-5 py-8 shadow-soft lg:min-h-[41rem] lg:px-11 lg:py-10">
             <EnquiryForm key={intent} intent={intent} />
           </div>
         </div>

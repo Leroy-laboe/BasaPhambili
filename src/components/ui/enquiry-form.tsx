@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 import { enquiryForms, initialEnquiryState, type Field, type Intent } from "@/lib/enquiry";
 
 const inputClass =
-  "mt-1.5 block w-full rounded-md border-2 border-ink/35 bg-white px-3.5 py-3 text-ink transition-colors hover:border-ink/60 focus:border-navy aria-invalid:border-[#b3261e]";
+  "mt-1.5 block w-full rounded-2xl border-[1.5px] border-ink/50 bg-white px-4 py-3 text-ink transition-colors hover:border-ink/80 focus:border-navy aria-invalid:border-[#b3261e]";
 
 function FormField({ field, value, error }: { field: Field; value?: string; error?: string }) {
   const id = `enquiry-${field.name}`;
@@ -80,7 +80,9 @@ export function EnquiryForm({ intent, headingLevel: Heading = "h3" }: { intent: 
         ) : (
           <TriangleAlert size={52} className="text-gold-dark" aria-hidden="true" />
         )}
-        <Heading className="display mt-5 text-4xl">{saved ? "Thank you. We have it." : "This form is in demo mode."}</Heading>
+        <Heading className="display mt-5 text-4xl">
+          {saved ? "Thank you. We have it." : "This form is in demo mode."}
+        </Heading>
         <p className="mt-4 max-w-[30rem] text-lg">
           {saved
             ? "Your message has been saved and the team will reply using the details you gave."
@@ -92,11 +94,16 @@ export function EnquiryForm({ intent, headingLevel: Heading = "h3" }: { intent: 
 
   return (
     <form ref={formRef} action={action} className="relative">
-      <Heading className="display text-[clamp(1.9rem,3vw,3rem)]">{form.title}</Heading>
+      <Heading className="display text-[clamp(1.8rem,2.5vw,2.6rem)]">{form.title}</Heading>
       <p className="mt-3 max-w-[34rem] text-lg leading-snug">{form.intro}</p>
 
       {state.status === "failed" && (
-        <div ref={outcome} tabIndex={-1} role="alert" className="mt-6 flex gap-3 border-l-4 border-[#b3261e] bg-white p-4">
+        <div
+          ref={outcome}
+          tabIndex={-1}
+          role="alert"
+          className="mt-6 flex gap-3 rounded-2xl border-[1.5px] border-[#b3261e] bg-white p-4"
+        >
           <TriangleAlert className="shrink-0 text-[#b3261e]" aria-hidden="true" />
           <p>We could not save your message. Your answers are still here, so please try sending it again.</p>
         </div>
