@@ -57,6 +57,15 @@ export const stages = [
   { number: "03", title: "Verify it", body: "Approved artisans receive a verified profile and a unique ID." },
 ];
 
+/** The video itself goes in `public/videos`. */
+export const film = {
+  eyebrow: "See it in action",
+  title: "Watch skilled hands at work.",
+  body: "Meet one of our artisans on the job. This is the kind of skill BasaPhambili exists to make visible.",
+  /** Read out by screen readers. Describe what the video shows. */
+  videoLabel: "Video: a BasaPhambili artisan welding a steel frame",
+};
+
 export const journey = [
   { title: "Join", body: "Create your artisan profile." },
   { title: "Demonstrate", body: "Submit a short video of your work." },

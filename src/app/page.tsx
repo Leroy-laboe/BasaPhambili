@@ -1,3 +1,4 @@
+import { Film } from "@/components/sections/film";
 import { FinalCall } from "@/components/sections/final-call";
 import { Footer } from "@/components/sections/footer";
 import { Header } from "@/components/sections/header";
@@ -22,6 +23,7 @@ export default function Home() {
         <Hero verifyUrl={verifyUrl} />
         <Opportunity />
         <Solution />
+        <Film />
         <Verification verifyUrl={verifyUrl} />
         <Journey verifyUrl={verifyUrl} />
         <Traction />

@@ -45,6 +45,7 @@ supabase/migrations/      Database schema
 | Form fields and wording | `src/lib/enquiry.ts` |
 | The demo artisan and ID lookup | `src/lib/verification.ts` |
 | Photographs and their credits | `src/lib/photos.ts` and `src/assets/photos/` |
+| The laptop video | Put one `.mp4` or `.webm` in `public/videos/`. Its text is `film` in `src/lib/content.ts` |
 | Colours and type | the `@theme` block in `src/app/globals.css` |
 
 Figures that are not confirmed are `null` in `content.ts`. Put in a number and it appears on the page:

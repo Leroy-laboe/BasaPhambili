@@ -407,6 +407,169 @@
   display: none;
 }
 
+/* Laptop ---------------------------------------------------------------- */
+/* 1cqi is 1% of the stage width. The hinge is the origin: the base runs from it
+   towards the viewer, and the lid stands on it. */
+
+.laptop {
+  --w: 86cqi;
+  --lid: 55cqi;
+  --deep: 53cqi;
+  --thick: 1.5cqi;
+  --lid-thick: 0.8cqi;
+  --round: 2.4cqi;
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 100 / 69;
+}
+
+/* Holds the perspective, since a container cannot size itself in its own cqi. */
+.laptop-scene {
+  position: absolute;
+  inset: 0;
+  perspective: 330cqi;
+}
+
+.laptop-scene > * {
+  position: absolute;
+}
+
+.laptop-body {
+  inset: 0;
+  transform-origin: 50% 55cqi;
+  transform-style: preserve-3d;
+}
+
+.laptop-base,
+.laptop-lid {
+  position: absolute;
+  left: calc(50% - var(--w) / 2);
+  width: var(--w);
+  transform-style: preserve-3d;
+}
+
+.laptop-base {
+  top: 55cqi;
+  height: 0;
+}
+
+.laptop-base > * {
+  position: absolute;
+  top: 0;
+}
+
+.laptop-deck,
+.laptop-base-layer {
+  width: 100%;
+  height: var(--deep);
+  border-radius: 1cqi 1cqi var(--round) var(--round);
+  transform-origin: 50% 0;
+}
+
+.laptop-deck {
+  overflow: hidden;
+  background: linear-gradient(180deg, #aab5c6, #dfe5ee 60%, #eef2f7);
+  transform: rotateX(90deg);
+}
+
+.laptop-base-layer {
+  background: #8391a7;
+  transform: translateY(calc(var(--thick) * (0.08 + 0.92 * var(--depth)))) rotateX(90deg);
+}
+
+.laptop-front {
+  left: var(--round);
+  right: var(--round);
+  height: var(--thick);
+  background:
+    linear-gradient(#7d8aa0 0 0) 50% 0 / 15% 40% no-repeat,
+    linear-gradient(180deg, #f4f7fb, #b4bfd0 45%, #76849b);
+  transform: translateZ(var(--deep));
+}
+
+.laptop-glow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(120 185 255 / 0.5), transparent 70%);
+}
+
+.laptop-lid {
+  top: calc(55cqi - var(--lid) - 0.4cqi);
+  height: var(--lid);
+  transform-origin: 50% 100%;
+}
+
+.laptop-lid > * {
+  position: absolute;
+  border-radius: var(--round) var(--round) 1cqi 1cqi;
+}
+
+.laptop-lid-layer {
+  inset: 0;
+  background: #8391a7;
+  transform: translateZ(calc(var(--lid-thick) * -0.92 * var(--depth) - 0.03cqi));
+}
+
+.laptop-lid > .laptop-lid-edge {
+  inset: 0 var(--round) auto;
+  height: var(--lid-thick);
+  border-radius: 0;
+  background: linear-gradient(180deg, #eef2f7, #9aa7ba);
+  transform-origin: 50% 0;
+  transform: translateZ(calc(var(--lid-thick) * -1)) rotateX(90deg);
+}
+
+.laptop-back {
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(155deg, #f7f9fc, #ccd5e2 45%, #a9b5c7);
+  box-shadow: inset 0 0 0 0.15cqi rgb(255 255 255 / 0.7);
+  backface-visibility: hidden;
+  transform: translateZ(calc(var(--lid-thick) * -1)) rotateX(180deg);
+}
+
+.laptop-lid > .laptop-back {
+  /* Turned over top to bottom, so its round corners swap ends. */
+  border-radius: 1cqi 1cqi var(--round) var(--round);
+}
+
+.laptop-bezel {
+  inset: 0;
+  padding: 1.3cqi 1.3cqi 1.7cqi;
+  background: #05080f;
+  box-shadow: inset 0 0 0 0.18cqi #5d6a80;
+  backface-visibility: hidden;
+}
+
+/* Light on the surface under the laptop. */
+.laptop-pool {
+  inset: auto 0 -5cqi;
+  height: 20cqi;
+  background:
+    radial-gradient(42% 26% at 50% 52%, rgb(0 6 18 / 0.85), transparent),
+    radial-gradient(50% 50% at 50% 50%, rgb(110 175 250 / 0.55), transparent);
+}
+
+/* Show it open, and still, for visitors who ask for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .laptop-pool {
+    transform: none !important;
+  }
+
+  .laptop-body {
+    transform: rotateX(-9deg) !important;
+  }
+
+  .laptop-lid {
+    transform: rotateX(9deg) !important;
+  }
+
+  .laptop-glow {
+    opacity: 1 !important;
+  }
+}
+
 /* Map ------------------------------------------------------------------ */
 
 .map .leaflet-container {

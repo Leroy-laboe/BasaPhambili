@@ -13,7 +13,7 @@ export function Solution() {
     <section
       id="solution"
       data-nav="how-it-works"
-      className="dusk relative isolate -mt-(--fold) -scroll-mt-(--fold) overflow-hidden pb-[calc(var(--fold)+3rem)] pt-[calc(var(--fold)+3rem)] lg:pb-[calc(var(--fold)+2.5rem)]"
+      className="dusk relative isolate -mt-(--fold) -scroll-mt-(--fold) overflow-hidden pb-12 pt-[calc(var(--fold)+3rem)] lg:pb-14"
     >
       <Ribbon tone="dusk" className="-right-[70%] top-10 w-[230%] opacity-55 lg:-right-[9%] lg:top-[4%] lg:w-[73%] lg:opacity-100" />
 
