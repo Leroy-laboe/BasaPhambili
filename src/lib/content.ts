@@ -77,7 +77,7 @@ export const journey = [
 /** Confirmed by BasaPhambili. */
 export const traction = {
   monthsOperating: 4,
-  monthlyProfitUsd: 900,
+  monthlyProfitUsd: 160,
 };
 
 /**
